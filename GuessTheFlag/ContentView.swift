@@ -14,8 +14,8 @@ struct ContentView: View {
     @State private var scoreTitle = ""
     @State private var score = 0
     @State private var numQuestions = 0
-    @State private var endGameTitle = ""
     @State private var showEndGame = false
+    @State private var performance = ""
     
     var body: some View {
         ZStack {
@@ -73,10 +73,10 @@ struct ContentView: View {
         } message: {
             Text("Your score is \(score)")
         }
-        .alert(endGameTitle, isPresented: $showEndGame){
-            Button("Restart Game", action: restartGame)
+        .alert("Game Over", isPresented: $showEndGame){
+            Button("Restart Game", systemImage: "restart", action: restartGame)
         } message: {
-            Text("Your final score is \(score) out of 8")
+            Text("Your final score is \(score) out of 8\n\(performance)")
         }
     }
     
@@ -89,6 +89,15 @@ struct ContentView: View {
         }
         numQuestions += 1
         if numQuestions >= 8 {
+            if score == 8 {
+                performance = "Perfect score!"
+            } else if score > 6 {
+                performance = "Good job!"
+            } else if score > 4 {
+                performance = "Average Joe"
+            } else {
+                performance = "Good luck next time!"
+            }
             showEndGame = true
         } else {
             showScore = true
