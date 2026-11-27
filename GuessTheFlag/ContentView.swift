@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var numQuestions = 0
     @State private var showEndGame = false
     @State private var performance = ""
+    @State private var usedCountries = Set<String>()
     
     var body: some View {
         ZStack {
@@ -105,13 +106,17 @@ struct ContentView: View {
     }
     
     func newQuestion() {
-        countries.shuffle()
-        answer = Int.random(in: 0...2)
+        usedCountries.insert(countries[answer])
+        while usedCountries.contains(countries[answer]) {
+            countries.shuffle()
+            answer = Int.random(in: 0...2)
+        }
     }
     
     func restartGame() {
         score = 0
         numQuestions = 0
+        usedCountries.removeAll()
         newQuestion()
     }
 }
